@@ -52,7 +52,7 @@ pnpm db:test:seed      # creates demo owner + worker auth users (the profile tri
 
 `supabase init` is already done (`supabase/config.toml`). The SQL seed can't create `auth.users`, so
 `db:test:seed` ([apps/web/scripts/seed-auth.mjs](apps/web/scripts/seed-auth.mjs)) calls the Auth Admin
-API to create owner `admin@vayumukhi.in` / `farm123` and worker `Suresh` / PIN `123456`; the
+API to create owner `<owner-email>` / `<set-via-env>` and worker `<worker-name>` / PIN `<set-via-env>` (values come from `.env.test`; see `.env.test.example`); the
 `handle_new_user` trigger materialises each profile and assigns the lone farm. `pnpm db:test:reset`
 re-applies migrations + seed for a clean slate (re-run `db:test:seed` after).
 

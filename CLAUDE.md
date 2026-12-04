@@ -44,8 +44,8 @@ pnpm build        # prod build — do NOT run while `pnpm dev` is live (corrupts
 6. Keep `pnpm typecheck` green. **Don't commit/push unless asked.**
 
 ## Demo logins (DB must have migrations applied — see SETUP.md)
-- Owner → `/owner/login` · `admin@vayumukhi.in` / `farm123`
-- Worker → `/worker/login` · name `Suresh` / PIN `123456` (PINs are ≥6 digits; Supabase min password length)
+- Owner → `/owner/login` · `<owner-email>` / `<set-via-env>`
+- Worker → `/worker/login` · name `<worker-name>` / PIN `<set-via-env>` (PINs are ≥6 digits; Supabase min password length)
 
 ## Gotchas (one-liners — details in docs/backend.md)
 - `packages/supabase/src/types.ts` must satisfy supabase-js `GenericSchema` (each table has `Relationships`).

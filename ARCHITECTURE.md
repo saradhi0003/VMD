@@ -259,5 +259,5 @@ pnpm typecheck      # keep green
 pnpm test           # Vitest
 ```
 First-time DB: apply migrations 0001–0004 in Studio, then create the first owner via the Auth Admin API /
-seed and enrol MFA. Demo: owner `admin@vayumukhi.in` / `farm123`, worker `Suresh` / PIN `123456` (both must
+seed and enrol MFA. Demo: owner `<owner-email>` / `<set-via-env>`, worker `<worker-name>` / PIN `<set-via-env>` (both must
 enrol MFA on next login once required).
