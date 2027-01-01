@@ -17,7 +17,7 @@ function Frame({ children, label }: { children: React.ReactNode; label: string }
 }
 
 /** Glass bottle of fresh milk. */
-export function MilkArt(_: Props) {
+export function MilkArt(_props: Props) {
   const body = "M82,50 L118,50 L118,66 C132,72 132,84 132,92 L132,150 C132,161 124,168 114,168 L86,168 C76,168 68,161 68,150 L68,92 C68,84 68,72 82,66 Z";
   return (
     <Frame label="Fresh whole milk">
@@ -37,7 +37,7 @@ export function MilkArt(_: Props) {
 }
 
 /** Earthen pot of set curd. */
-export function CurdArt(_: Props) {
+export function CurdArt(_props: Props) {
   return (
     <Frame label="Thick curd, dahi">
       <path
@@ -59,7 +59,7 @@ export function CurdArt(_: Props) {
 }
 
 /** Jar of cultured ghee. */
-export function GheeArt(_: Props) {
+export function GheeArt(_props: Props) {
   const body = "M70,84 L130,84 L130,150 C130,161 122,168 112,168 L88,168 C78,168 70,161 70,150 Z";
   return (
     <Frame label="Cultured ghee">
