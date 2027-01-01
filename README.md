@@ -1,5 +1,7 @@
 # Vayumukhi Dairy
 
+[![One-page overview](docs/one-pager.png)](docs/one-pager.png)
+
 Farm operations for a family dairy: milk, herd, sales, and worker logs in one Next.js app, with Postgres row-level security as the lock.
 
 [![Tests](https://github.com/saradhi0003/VMD/actions/workflows/test.yml/badge.svg)](https://github.com/saradhi0003/VMD/actions/workflows/test.yml)
