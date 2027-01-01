@@ -10,7 +10,7 @@ import { rateLimit } from "@/lib/guard";
 /**
  * Ask the farm owner to approve this account.
  *
- * Best-effort by design (FinTracker's rule): the notification is a convenience,
+ * Best-effort by design: the notification is a convenience,
  * never a dependency. If email is unconfigured the request still appears in the
  * owner's Team panel, which is the source of truth. `notified_at` is stamped by
  * the Inngest job only *on a successful send*, so a failed send can retry.

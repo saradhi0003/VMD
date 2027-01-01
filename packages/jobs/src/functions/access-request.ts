@@ -7,11 +7,9 @@ const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 /**
  * "Someone requested access" → email the farm owner(s).
  *
- * FinTracker did this inline with smtplib from its Python worker. VMD already
- * has Inngest, so it runs as a job instead: retries, backoff and observability
- * come free, and a flaky SMTP server can't slow down the user's click.
+ * Runs as an Inngest job: retries, backoff and observability come free, and a
+ * flaky SMTP server can't slow down the user's click.
  *
- * Two behaviours preserved from `worker/app/notify.py`:
  *  • **best-effort** — no SMTP config means a clean skip, not a failure. The
  *    owner's Team panel is the source of truth for pending requests.
  *  • **`notified_at` is stamped only on a successful send**, so a failed
@@ -39,7 +37,7 @@ export const accessRequestNotify = inngest.createFunction(
         .eq("role", "owner")
         .eq("status", "active");
       const list = (data ?? []).map((o) => o.email).filter((e): e is string => Boolean(e));
-      // ADMIN_EMAIL is the always-on fallback (mirrors FinTracker's env).
+      // ADMIN_EMAIL is the always-on fallback recipient.
       const fallback = process.env.ADMIN_EMAIL;
       if (fallback && !list.includes(fallback)) list.push(fallback);
       return list;

@@ -15,9 +15,8 @@ description: >-
 # Supabase MFA / TOTP + Approval Gate
 
 A portable pattern for auth that has to actually protect data, not just gate a
-UI. Extracted from FinTracker (a finance app shipping to iOS/Android/web via
-Expo); the concrete implementation with file:line references is in
-`references/case-study-fintracker.md`.
+UI. Implemented in this dairy app (Next.js + Capacitor on Supabase); the
+concrete implementation is in `references/case-study-vmd.md`.
 
 ## The one invariant — UI gates are UX, not security
 

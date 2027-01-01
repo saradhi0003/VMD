@@ -18,6 +18,11 @@ Types are hand-rolled in `packages/supabase/src/types.ts` (must satisfy supabase
 I can't run DDL with the API keys — only the **Auth Admin API + PostgREST** (used to create demo users and
 seed data). DDL must go through Studio or `supabase db push`.
 
+**Already-applied migrations stay applied.** Editing a migration file after it has run on the live
+Supabase project does **not** change live rows, functions, or policies. The Vercel deploy of this
+Next.js app does not re-run SQL. Fresh local stacks (`supabase start` / `db reset`) pick up the
+edited files. To change production, ship a new migration.
+
 ## Tables
 `farms · profiles · animals · animal_health_events · milk_sessions · customers · products · sales ·
 expenses · reminders · notifications · whatsapp_messages · agent_runs · agent_findings · audit_log ·

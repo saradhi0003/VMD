@@ -10,8 +10,7 @@ import { createBrowserClient } from "@vmd/supabase";
  * the milk-log screen in a cowshed stays signed in indefinitely. This signs out
  * after 20 minutes without activity.
  *
- * Ported from FinTracker's `app/lib/useIdleLogout.ts` (React Native) to the DOM.
- * Two non-obvious details carried over verbatim, both learned the hard way:
+ * Two non-obvious details, both learned the hard way:
  *
  *  1. The clock is **persisted to localStorage**, not just held in a ref. Mobile
  *     browsers evict tabs constantly; without persistence every restore reset

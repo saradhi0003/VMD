@@ -3,7 +3,7 @@
 ## 📲 Getting an installable APK (no Android SDK needed)
 
 The Android project is committed, and **GitHub Actions builds the APK for you** —
-this repo's equivalent of FinTracker's `eas build --profile preview` link. You do
+this repo's installable preview build. You do
 **not** need Android Studio or the SDK on your Mac.
 
 ### Option A — one-off build (fastest)

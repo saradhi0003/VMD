@@ -18,8 +18,8 @@ async function globalSetup(_config: FullConfig) {
   const owner = await browser.newContext({ baseURL });
   const ownerPage = await owner.newPage();
   await ownerPage.goto("/owner/login");
-  await ownerPage.fill('input[name="email"]', process.env.E2E_OWNER_EMAIL ?? "admin@vayumukhi.in");
-  await ownerPage.fill('input[name="password"]', process.env.E2E_OWNER_PASSWORD ?? "farm123");
+  await ownerPage.fill('input[name="email"]', process.env.E2E_OWNER_EMAIL ?? "owner@example.test");
+  await ownerPage.fill('input[name="password"]', process.env.E2E_OWNER_PASSWORD ?? "farm-demo-1");
   await ownerPage.getByRole("button", { name: "Sign in", exact: true }).click();
   await ownerPage.waitForURL("**/owner", { timeout: 15_000 });
   await owner.storageState({ path: path.join(AUTH_DIR, "owner.json") });

@@ -9,8 +9,7 @@ import { BrandLogo } from "@/components/ui";
  *
  * Mobile session policy differs from web: on a phone we *stay signed in* (no
  * one wants to retype a PIN in a cowshed at 5am) and instead re-lock the UI on
- * cold start and whenever the app returns from the background. Ported from
- * FinTracker's `app/lib/useAppLock.ts` + `screens/BiometricLock.tsx`.
+ * cold start and whenever the app returns from the background.
  *
  * THE CRITICAL RULE, carried over verbatim: **if biometrics aren't available or
  * aren't enrolled, let the user in.** This is a convenience layer over a session

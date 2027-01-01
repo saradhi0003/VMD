@@ -1,8 +1,7 @@
 name: Build Android APK
 
 # Produces a downloadable, installable APK without needing an Android SDK on
-# your machine — the Capacitor equivalent of FinTracker's `eas build --profile
-# preview` link.
+# your machine — a downloadable Capacitor preview APK.
 #
 # Two ways to get a build:
 #   • Actions → "Build Android APK" → Run workflow   → APK as a run artifact

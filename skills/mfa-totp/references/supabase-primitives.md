@@ -3,7 +3,7 @@
 The exact `supabase.auth` surface used by this pattern, and the non-obvious parts
 that cost debugging time the first time through. Verify against current
 `@supabase/supabase-js` docs when you adopt — this reflects the API as used in the
-FinTracker build.
+Vayumukhi Dairy build.
 
 ## First factor — email OTP (passwordless)
 
