@@ -7,8 +7,7 @@ import { createTransport, type Transporter } from "nodemailer";
  * *dashboard config*, not code: Supabase → Auth → Emails → SMTP settings.
  * Nothing here touches those.
  *
- * Ported from FinTracker's `worker/app/notify.py`. Python had `smtplib` in the
- * stdlib; Node doesn't, so this uses nodemailer — the one added dependency.
+ * Node has no stdlib SMTP client, so this uses nodemailer.
  *
  * Design rule carried over verbatim: **best-effort**. If SMTP isn't configured
  * this silently no-ops. Approval must never depend on email — the owner's Team

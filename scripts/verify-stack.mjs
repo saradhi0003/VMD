@@ -26,7 +26,7 @@ const PK = process.env.NEXT_PUBLIC_PUBLISHABLE_KEY ?? process.env.NEXT_PUBLIC_SU
 const SK = process.env.SUPABASE_SECRET_KEY ?? process.env.SUPABASE_SERVICE_ROLE_KEY;
 const APP = process.env.APP_URL || "";
 
-const OWNER = { email: "admin@vayumukhi.in", password: "farm123" };
+const OWNER = { email: "owner@example.test", password: "farm-demo-1" };
 const WORKER = { email: "suresh@worker.vmd.local", password: "123456" };
 
 /* ── tiny test runner ────────────────────────────────────────────────── */

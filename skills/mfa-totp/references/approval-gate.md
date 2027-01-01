@@ -3,8 +3,8 @@
 An approval gate where **new signups can access nothing until an admin approves
 them** — enforced by the database, not the app. This is the part that makes the
 UI gate real: even a fully authenticated user with direct API access reads zero
-rows and writes nothing until approved. Adapted from
-`supabase/migrations/0004_approvals.sql`; the migration is idempotent (safe to
+rows and writes nothing until approved. Implemented in
+`supabase/migrations/20260727000005_approval_gate.sql`; the migration is idempotent (safe to
 re-run).
 
 The mechanism is four pieces: a `profiles` table, two SECURITY DEFINER

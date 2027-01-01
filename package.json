@@ -20,6 +20,7 @@
     "db:test:up": "supabase start",
     "db:test:reset": "supabase db reset",
     "db:test:seed": "pnpm --filter @vmd/web seed:auth",
+    "db:demo:seed": "pnpm --filter @vmd/web seed:demo",
     "verify": "node scripts/verify-stack.mjs",
     "verify:integration": "vitest run --config vitest.integration.config.ts",
     "verify:app": "APP_URL=http://localhost:3000 node scripts/verify-stack.mjs"

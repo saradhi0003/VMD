@@ -50,17 +50,17 @@ SUPABASE_URL=""
 Two separate things, don't confuse them:
 
 **Auth emails** (magic links, invites, OTP) — **dashboard only, no code**:
-Supabase → **Authentication → Emails → SMTP settings**. Point it at Gmail (App Password) or
-Resend/SendGrid so invites stop hitting Supabase's rate-limited default sender.
+Supabase → **Authentication → Emails → SMTP settings**. Point it at your SMTP provider
+so invites stop hitting Supabase's rate-limited default sender.
 
 **Admin "someone requested access"** — env vars, delivered by the `access-request-notify` Inngest job:
 ```env
-SMTP_HOST="smtp.gmail.com"
+SMTP_HOST="smtp.example.test"
 SMTP_PORT="465"
-SMTP_USER="you@gmail.com"
-SMTP_PASS=""          # Gmail App Password, NOT your account password
-SMTP_FROM="Vayumukhi Dairy <you@gmail.com>"
-ADMIN_EMAIL="you@gmail.com"
+SMTP_USER="notify@example.test"
+SMTP_PASS=""          # SMTP password or app password, never the mailbox login if a provider offers app passwords
+SMTP_FROM="Vayumukhi Dairy <notify@example.test>"
+ADMIN_EMAIL="owner@example.test"
 ```
 Leave blank and everything still works — the request appears in **/owner/team**, which is the source
 of truth. Email is a convenience, never a dependency.
@@ -145,7 +145,7 @@ cloudflared tunnel --url http://localhost:3000
 ```env
 NODE_ENV="development"
 FARM_TIMEZONE="Asia/Kolkata"
-OWNER_WHATSAPP_NUMBER="+91XXXXXXXXXX"
+OWNER_WHATSAPP_NUMBER=""
 ```
 
 `OWNER_WHATSAPP_NUMBER` — your phone in E.164 format. The daily agent sends critical alerts here.

@@ -2,7 +2,7 @@
 -- Run AFTER 0001_init.sql. Safe to re-run (idempotent on the farm name).
 
 insert into farms (name, timezone, owner_whatsapp)
-values ('Vayumukhi Dairy', 'Asia/Kolkata', '+919876543210')
+values ('Vayumukhi Dairy', 'Asia/Kolkata', null)
 on conflict do nothing;
 
 with f as (select id from farms where name = 'Vayumukhi Dairy' limit 1)

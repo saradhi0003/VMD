@@ -9,7 +9,6 @@ import { createServiceClient } from "@vmd/supabase";
  * and re-check approval itself, then stamp writes with the *verified* id —
  * never an id supplied by the request body.
  *
- * Ported from FinTracker's `worker/app/db.py` (`get_user_id` / `require_approved`).
  * See skills/mfa-totp/references/approval-gate.md.
  */
 
@@ -100,7 +99,7 @@ export function assertSameFarm(caller: VerifiedCaller, farmId: string): void {
 }
 
 /* ──────────────────────────────────────────────────────────
-   Rate limiting (ported from FinTracker's `_rate_limit`).
+   Rate limiting.
 
    In-memory and therefore per-instance — good enough to blunt a runaway
    phone retry loop or an accidental double-submit, which is what it's for.

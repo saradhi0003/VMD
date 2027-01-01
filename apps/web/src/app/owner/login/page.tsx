@@ -34,7 +34,7 @@ export default function OwnerLoginPage({
             type="email"
             name="email"
             required
-            placeholder="you@vayumukhi.in"
+            placeholder="owner@example.test"
             autoComplete="email"
             className="w-full rounded-tile border border-line bg-white px-3.5 py-2.5 text-[15px] text-ink outline-none transition placeholder:text-ink-3 focus:border-blue focus:ring-2 focus:ring-blue/20"
           />
@@ -52,7 +52,7 @@ export default function OwnerLoginPage({
         </form>
 
         <p className="mt-3 rounded-tile bg-surface px-3 py-2 font-mono text-xs text-ink-2">
-          Demo owner — <span className="text-ink">admin@vayumukhi.in</span> / <span className="text-ink">farm123</span>
+          Demo owner — <span className="text-ink">owner@example.test</span> / <span className="text-ink">farm-demo-1</span>
         </p>
 
         {/* Divider */}

@@ -1,8 +1,8 @@
 -- ─────────────────────────────────────────────────────────────────────
 -- Vayumukhi Dairy — migration 0005: admin approval gate
 --
--- Ports FinTracker's approval gate (skills/mfa-totp/references/approval-gate.md)
--- onto VMD's *farm-scoped* RLS model.
+-- Approval gate (skills/mfa-totp/references/approval-gate.md)
+-- on VMD's *farm-scoped* RLS model.
 --
 -- The load-bearing idea: UI gates are UX, the real lock is in the database.
 -- After this migration every data policy reads
@@ -10,14 +10,12 @@
 -- so an authenticated-but-unapproved user reads ZERO rows — even via a raw curl
 -- to the PostgREST API with a valid token.
 --
--- RECONCILED, NOT COPIED — differences from FinTracker's 0004:
---   • FinTracker scopes rows by `user_id = auth.uid()`; VMD scopes by farm.
---     The approval predicate is ANDed onto the existing farm check.
---   • FinTracker's status enum is pending/approved/blocked. VMD already ships
---     invited/active/disabled (migration 0004) and the app reads those values,
---     so we ADD 'pending' rather than renaming. `is_approved()` == status 'active'.
---   • VMD's role enum is owner/worker/read_only — untouched. Approval is an
---     added dimension, not a replacement for the role model.
+-- Farm-scoped, not user-scoped: the approval predicate is ANDed onto the
+-- existing farm check (`farm_id = current_farm_id()`).
+-- VMD already ships invited/active/disabled (migration 0004) and the app reads
+-- those values, so we ADD 'pending' rather than renaming. `is_approved()` ==
+-- status 'active'. Role enum owner/worker/read_only is untouched. Approval is
+-- an added dimension, not a replacement for the role model.
 --
 -- SAFE ROLLOUT: every pre-existing user is backfilled to 'active'. Only brand-new
 -- self-signups land as 'pending'. Nobody currently working gets locked out.
@@ -114,7 +112,7 @@ begin
   -- pre-vetted → active. A cold self-signup has no metadata → pending.
   -- The bootstrap admin is always approved so you can never lock yourself out.
   resolved_status := case
-    when lower(coalesce(new.email, '')) = 'saradhi.0003@gmail.com' then 'active'
+    when lower(coalesce(new.email, '')) = 'owner@example.test' then 'active'
     when new.raw_user_meta_data->>'farm_id' is not null then 'active'
     else 'pending'
   end;

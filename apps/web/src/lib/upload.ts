@@ -1,12 +1,10 @@
 import { AuthzError, rateLimit } from "./guard";
 
 /**
- * Upload contract, ported from FinTracker's `/statements` route.
+ * Upload contract for Smart Scan photos of milk sheets and receipts.
  *
- * FinTracker's domain was bank statements (.pdf/.csv/.xlsx); VMD's is phone
- * photos of milk sheets and receipts. The *shape* of the guard is what ports:
- * allow-list the extension, cap the size, rate-limit the caller, and store under
- * a path keyed to the owner so storage RLS can enforce isolation.
+ * Allow-list the extension, cap the size, rate-limit the caller, and store under
+ * a path keyed to the farm so storage RLS can enforce isolation.
  *
  * The per-farm storage path + `is_approved()` half lives in migration 0005.
  */
