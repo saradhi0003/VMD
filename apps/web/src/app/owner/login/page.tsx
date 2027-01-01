@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { createSupabaseServer } from "@/lib/supabase-server";
+import { demoOwnerHint } from "@/lib/demo-owner";
 import { BrandLogo } from "@/components/ui";
 
 export default function OwnerLoginPage({
@@ -7,6 +8,7 @@ export default function OwnerLoginPage({
 }: {
   searchParams: Promise<{ error?: string; sent?: string }>;
 }) {
+  const demo = demoOwnerHint();
   return (
     <div className="mx-auto mt-24 max-w-md px-6">
       <div className="rounded-card border border-line bg-white p-8">
@@ -34,7 +36,7 @@ export default function OwnerLoginPage({
             type="email"
             name="email"
             required
-            placeholder="owner@example.test"
+            placeholder={demo.placeholder}
             autoComplete="email"
             className="w-full rounded-tile border border-line bg-white px-3.5 py-2.5 text-[15px] text-ink outline-none transition placeholder:text-ink-3 focus:border-blue focus:ring-2 focus:ring-blue/20"
           />
@@ -51,9 +53,11 @@ export default function OwnerLoginPage({
           </button>
         </form>
 
-        <p className="mt-3 rounded-tile bg-surface px-3 py-2 font-mono text-xs text-ink-2">
-          Demo owner — <span className="text-ink">owner@example.test</span> / <span className="text-ink">farm-demo-1</span>
-        </p>
+        {demo.showHint ? (
+          <p className="mt-3 rounded-tile bg-surface px-3 py-2 font-mono text-xs text-ink-2">
+            Demo owner — <span className="text-ink">{demo.email}</span> / <span className="text-ink">{demo.password}</span>
+          </p>
+        ) : null}
 
         {/* Divider */}
         <div className="my-5 flex items-center gap-3 text-ink-3">

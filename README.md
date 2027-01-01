@@ -81,6 +81,9 @@ pnpm db:test:up                 # Postgres :54322, API :54321, applies migration
 pnpm exec supabase status       # copy the API URL, anon key, and service_role key
 cp .env.example .env.local      # paste those three values
 cp .env.test.example .env.test  # same keys, for seed + E2E
+# Local login hint (production leaves these unset and keeps the live demo account):
+# NEXT_PUBLIC_DEMO_OWNER_EMAIL=owner@example.test
+# NEXT_PUBLIC_DEMO_OWNER_PASSWORD=farm-demo-1
 pnpm db:test:seed               # owner + worker auth users
 pnpm db:demo:seed               # synthetic milk, sales, expenses, reminders
 pnpm dev                        # http://localhost:3000
@@ -90,6 +93,8 @@ Local demo logins (synthetic, local stack only):
 
 - Owner: `/owner/login` · `owner@example.test` / `farm-demo-1`
 - Worker: `/worker/login` · `Suresh` / `123456`
+
+The live site at [vmd-nu.vercel.app](https://vmd-nu.vercel.app) keeps its existing owner hint unless `NEXT_PUBLIC_DEMO_OWNER_EMAIL` and `NEXT_PUBLIC_DEMO_OWNER_PASSWORD` are set on that deploy.
 
 LLM, Inngest, WhatsApp, and SMTP keys are optional. See [SETUP.md](SETUP.md).
 

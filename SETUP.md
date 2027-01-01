@@ -173,6 +173,10 @@ Visit:
 - http://localhost:3000/owner/login — owner sign-in
 - http://localhost:3000/worker/login — worker sign-in
 
+## Already-applied migrations
+
+Editing a migration file after it has been applied to the live Supabase project does **not** change live rows, functions, or policies. A Vercel deploy of the Next.js app does not re-run SQL. Apply a new migration if production schema or seed data must change.
+
 ## What can wait
 
 - WhatsApp credentials (send job no-ops without them)
