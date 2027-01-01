@@ -26,7 +26,7 @@ A small dairy records two milkings a day, animal health, feed, sales, and costs.
 ## Key features
 
 - **Owner and worker views.** Separate screens for the owner and for farm workers.
-- **Simple worker sign-in.** Workers sign in with a name and PIN. Owners sign in with email and password; magic link and Google are also on the owner login page.
+- **Simple sign-in.** Workers sign in with a name and PIN. Owners sign in with email and password; magic link and Google are also on the owner login page. MFA is optional and enforced only when `MFA_ENFORCED=true`.
 - **Daily AI check.** A scheduled, durable job summarizes the farm's day when Inngest and a model provider are configured.
 - **Approval gate.** New accounts that are not owner-provisioned wait for owner approval and read no farm rows until then.
 - **Mobile shell.** The same app wraps as an iOS and Android shell.
