@@ -1,17 +1,22 @@
 # Vayumukhi Dairy
 
-[![One-page overview](docs/one-pager.png)](docs/one-pager.png)
-
 Farm operations for a family dairy: milk, herd, sales, and worker logs in one Next.js app, with Postgres row-level security as the lock.
 
 [![Tests](https://github.com/saradhi0003/VMD/actions/workflows/test.yml/badge.svg)](https://github.com/saradhi0003/VMD/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Next.js](https://img.shields.io/badge/Next.js-15-black?logo=next.js)](https://nextjs.org/)
+[![Live demo](https://img.shields.io/badge/demo-vmd--nu.vercel.app-173a5c)](https://vmd-nu.vercel.app)
 
-## Problem
+**Live demo:** [https://vmd-nu.vercel.app](https://vmd-nu.vercel.app)
+
+<!-- walkthrough: pending real-app recording -->
+
+[![One-page overview](docs/one-pager.png)](docs/ONE-PAGER.md)
+
+## The idea / problem
 
 A small dairy records two milkings a day, animal health, feed, sales, and costs. Paper notebooks and chat threads lose litres, hide a sick cow, and leave the owner reconciling numbers after the fact. Workers in the shed need a few large buttons; the owner needs a live ledger that stays farm-scoped.
+
+This repo is that ledger: a public marketing site, an owner workspace, and a worker workspace, backed by one farm-scoped Postgres database.
 
 ## Architecture
 
@@ -66,6 +71,28 @@ Key decisions:
 
 More detail: [ARCHITECTURE.md](ARCHITECTURE.md).
 
+## Features
+
+- **Marketing site** at `/` for the farm's public pages.
+- **Owner workspace** at `/owner`: today dashboard, production, herd, sales, expenses, reminders, daily farm-check findings, assistant, notifications, and team access.
+- **Worker workspace** at `/worker`: milk, feed, health, and wash logs, plus scan and voice prefill.
+- **Owner sign-in** with email and password; magic link and Google are also on the login page. **Worker sign-in** is name plus PIN.
+- **Approval gate.** New accounts that are not owner-provisioned land `pending` and read no farm rows until an owner approves them at `/owner/team`.
+- **Append-only ledgers** for milk, sales, and expenses; corrections use a reversing row.
+- **Optional daily farm-check** via Inngest, with findings the owner can dismiss. WhatsApp and SMTP notify only when those keys are set.
+- **LLM chain** (self-hosted OpenAI-compatible server, DeepSeek, Anthropic) with a regex fallback when no provider is configured. DeepSeek is text-only, so photo scans skip it.
+- **PWA install** and a Capacitor shell that loads the hosted web app. See [mobile/README.md](mobile/README.md).
+
+Screenshots below use the local stack and synthetic seed data.
+
+| Marketing | Owner dashboard | Worker home |
+|---|---|---|
+| ![Marketing landing](docs/screenshots/marketing.png) | ![Owner dashboard](docs/screenshots/owner-dashboard.png) | ![Worker home](docs/screenshots/worker-home.png) |
+
+| Herd | Owner login |
+|---|---|
+| ![Herd records](docs/screenshots/owner-herd.png) | ![Owner login](docs/screenshots/owner-login.png) |
+
 ## Quickstart
 
 Offline unit tests need no keys and no database:
@@ -100,37 +127,50 @@ The live site at [vmd-nu.vercel.app](https://vmd-nu.vercel.app) keeps its existi
 
 LLM, Inngest, WhatsApp, and SMTP keys are optional. See [SETUP.md](SETUP.md).
 
-## Tests
+## Tech stack
+
+| Layer | Choice |
+|---|---|
+| App | Next.js 15 (App Router, React Server Components), TypeScript, Tailwind CSS |
+| UI | "Pure" design system: navy / blue / white; Instrument Serif, Schibsted Grotesk, Spline Sans Mono |
+| Data | Supabase Auth, Postgres with RLS, Storage, Realtime |
+| Jobs | Inngest |
+| LLM | OpenAI-compatible server, DeepSeek, or Anthropic Claude; regex fallback |
+| Mobile | Capacitor iOS and Android shell around the hosted web app |
+| Hosting | Vercel |
+| Tests | Vitest, Playwright, Lighthouse |
+
+## Testing
 
 ```bash
+pnpm lint            # Next.js ESLint for apps/web
 pnpm test            # Vitest, offline: extract fallback, provider chain, guard, upload allow-list
 pnpm typecheck       # tsc across the workspace
 pnpm test:e2e        # Playwright owner/worker flows (needs local Supabase + pnpm dev)
 ```
 
-CI (`.github/workflows/test.yml`) runs `pnpm test`, `pnpm typecheck`, and `pnpm build` on push and pull request. Mobile APK/iOS builds stay on the existing tag and manual workflows.
+CI ([`.github/workflows/test.yml`](.github/workflows/test.yml)) runs `pnpm lint`, `pnpm test`, `pnpm typecheck`, and `pnpm build` on push and pull request. Mobile APK/iOS builds stay on the existing tag and manual workflows. More detail: [TESTING.md](TESTING.md).
 
-## Demo
+## Security and privacy
 
-Live marketing site and owner/worker login: [https://vmd-nu.vercel.app](https://vmd-nu.vercel.app)
-
-Screenshots below use the local stack and synthetic seed data.
-
-| Marketing | Owner dashboard | Worker home |
-|---|---|---|
-| ![Marketing landing](docs/screenshots/marketing.png) | ![Owner dashboard](docs/screenshots/owner-dashboard.png) | ![Worker home](docs/screenshots/worker-home.png) |
-
-| Herd | Owner login |
-|---|---|
-| ![Herd records](docs/screenshots/owner-herd.png) | ![Owner login](docs/screenshots/owner-login.png) |
-
-## Security and guardrails
-
+- Sample and synthetic data only in this repository's seed scripts, screenshots, and local demo logins. Do not commit production farm records, keys, or personal contact details.
 - Secrets live in environment variables only. Copy [`.env.example`](.env.example); never commit `.env.local`. The service-role key stays on the server.
 - Approval, farm isolation, and role checks are compiled into RLS. A pending or disabled account reads nothing, including through PostgREST.
 - MFA (TOTP) is enforced only when `MFA_ENFORCED=true`.
-- Discount-style business rules are not in this app; the deterministic rules here are RLS predicates, Zod schemas, upload allow-lists, and append-only ledger reversals.
 - The LLM may draft a finding or parse a scan. It does not grant access or write a row without a confirmed server action.
+- Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
+
+## Roadmap
+
+- Record a real-app walkthrough and add it to this README.
+- Package signed store builds (Play Store AAB and a signed iOS install). Current mobile workflows produce a debug-signed APK and an unsigned iOS compile.
+- Run Playwright end-to-end tests in CI. Today CI covers lint, unit tests, typecheck, and production build.
+
+## One-pager
+
+- Markdown: [docs/ONE-PAGER.md](docs/ONE-PAGER.md)
+- Printable HTML: [docs/one-pager.html](docs/one-pager.html)
+- Image: [docs/one-pager.png](docs/one-pager.png)
 
 ## License
 

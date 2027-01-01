@@ -1,7 +1,7 @@
 import { requireOwner } from "@/lib/auth";
 import { createSupabaseServer } from "@/lib/supabase-server";
 import { RealtimeRefresher } from "@/components/RealtimeRefresher";
-import { Button, Card, CardHeader, EmptyState, Field, Input, Select, Textarea, StatCard } from "@/components/ui";
+import { Button, Card, CardHeader, EmptyState, Field, Input, Select, StatCard } from "@/components/ui";
 import { addExpense } from "./actions";
 
 const rupees = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 });

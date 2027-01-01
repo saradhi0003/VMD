@@ -88,7 +88,7 @@ function MfaChallenge() {
   return (
     <div className="mx-auto mt-24 max-w-md px-6">
       <div className="rounded-card border border-line bg-white p-8">
-        <p className="eyebrow">Security · verify it's you</p>
+        <p className="eyebrow">Security · verify it&apos;s you</p>
         <h1 className="mt-2 font-serif text-3xl text-ink">Enter your code</h1>
         <p className="mt-2 text-sm text-ink-2">Open your authenticator app and enter the current 6-digit code.</p>
 
